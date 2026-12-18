@@ -458,7 +458,7 @@ table.spec th { background: #f2f3f6; font-weight: 600; }
 <a class="skip" id="skip" href="#copy">跳到預覽與複製</a>
 <header class="top">
   <h1><a class="home" href="guide.html">倫敦印象｜長條圖版用上架工具</a></h1>
-  <span class="ver">2026-12-17</span>
+  <span class="ver">2026-12-18</span>
   <a class="btn guide-link" href="skill.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>skill 下載</a>
   <span class="sp"></span>
   <span class="draftnote" id="draftnote"></span>
@@ -573,6 +573,10 @@ table.spec th { background: #f2f3f6; font-weight: 600; }
   function useAddonMore(m) { MORE = m || null; }
   const addonCards = () => (KIT ? KIT.cards : []).concat(MORE && MORE.cards ? MORE.cards : []);
   const addonCardOf = slug => addonCards().find(c => c.slug === slug) || null;
+
+  let SETS = root.LN_ADDON_SETS || null;
+  function useAddonSets(s) { SETS = s || null; }
+  const addonSetCards = name => (SETS && SETS[name] ? SETS[name].map(addonCardOf).filter(Boolean) : null);
 
   let ADDON_HEAD_CHECK = true;
   function useAddonHeadCheck(v) { ADDON_HEAD_CHECK = !!v; }
@@ -2277,7 +2281,7 @@ table.spec th { background: #f2f3f6; font-weight: 600; }
   }
 
   const api = { FEATS_MIN, FEATS_MAX, FEAT_EX, BB_WORD_LIST, COND_KINDS, COND_SLOTS, condLine, oldDraftNotes, oldDraftFaq, generate, pretty, beforeBuy, longImageGenerate, longImageValidate, trainCards, trainImport, trainLinkParse, trainFromLink, LINK_PAGE, WEB_STATES, trainWebList, trainWebSet, trainWebLoad, compatHits, httpsOnly, TRAIN_Q, TRAIN_SETS, TRAIN_CATS, TRAIN0, trainMore, trainQs, trainPickAnswer, trainAddName, trainHasName, trainOldDraft, YES_ONLY, SENT_MIN, FAQ_MAX, nbModel, HERO_POS, HERO_SIZE, heroImgHint, blockOrder, summary, seoFacts, seoIn, seoModelList, seoPrompt, SEO_RULES_BEGIN, SEO_RULES_END, seoRules, seoDraft, seoCheck, seoUnmapped, seoWordHits, seoW, seoSlug, SEO_CHECKS, modelPhrase, validate, normalize, width, youtubeId, clean, esc, IMG_SPEC, LIMIT, SHOPLINE_IMG, get, secOf,
-    addonFromDraft, slugOf, addonKitFrom, useAddonKit, useAddonMore, addonMore: () => MORE, addonCardOf, useAddonHeadCheck, addonAssemble, addonCardFrom, addonOldCheck, addonFindIn, addonSwap, addonLogRow, addonSetRows, ADDON_COUNT8, addonKit: () => KIT, addonMode, addonOn, addonItems, addonHtml, ADDON_HOLD,
+    addonFromDraft, slugOf, addonKitFrom, useAddonKit, useAddonMore, addonMore: () => MORE, useAddonSets, addonSets: () => SETS, addonSetCards, addonCardOf, useAddonHeadCheck, addonAssemble, addonCardFrom, addonOldCheck, addonFindIn, addonSwap, addonLogRow, addonSetRows, ADDON_COUNT8, addonKit: () => KIT, addonMode, addonOn, addonItems, addonHtml, ADDON_HOLD,
     addonNewCheck, addonNewReady, addonNear, ADDON_NEW0, today };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.LNGen = api;
 })(typeof window !== 'undefined' ? window : globalThis);
